@@ -81,8 +81,9 @@ Balanced accuracy per Fitzpatrick type (n in brackets: I 450, II 672, III 380, I
 
 CIs for types V and VI are wide (e.g. ResNet VI: 0.113-0.389), see `reports/figures/fst_comparison.png`.
 The drop is not one-directional: ResNet-50's type III (0.193) is already as low as types IV-VI, and ViT-B/16 scores the
-same on type IV as on type II (0.337). The light-minus-dark gap therefore comes mostly from type I scoring higher, not from
-a steady fall with darker skin.
+same on type IV as on type II (0.337). For ViT-B/16 the gap comes mostly from type I: without it, the gap falls from 0.044
+to 0.019. For ResNet-50, types I and II both score above IV-VI (without type I, the gap only falls from 0.077 to 0.048),
+while type III is already as low as the dark-skin groups. In neither model is it a steady fall with darker skin.
 
 **CNN vs ViT fairness gap** (paired bootstrap on the same 1,860 images with a known skin type): difference in gap
 (ResNet - ViT) = 0.034, 95% CI [-0.041, 0.109], p = 0.36. McNemar test on accuracy: ViT is right where ResNet is wrong
